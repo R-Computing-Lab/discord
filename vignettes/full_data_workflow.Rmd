@@ -321,13 +321,13 @@ Now that we have our data in wide format, we can proceed to order the pairs and 
 
 These steps can be accomplished using the `discord_data()` function from the {discord} package. This function takes care of ordering the pairs and creating the derived variables, ensuring that the data is ready for analysis. When using `discord_data()`, you will need to specify the outcome variable, predictor variables, and the identifiers for the two members of each pair.
 
-Below we default to pedigree data of cousins for reproducibility. Replace with your chosen source as needed.
+Below we default to the synthetic cousin data generated above (`df_synthetic`) for reproducibility. Replace with your chosen source as needed.
 
 ```{r}
 # CHOOSE ONE based on your path
 # source_wide <- df_wide
 # source_wide <- df_long2wide
-source_wide <- df_synthetic # if you followed the pedigree path
+source_wide <- df_synthetic # synthetic data generated above
 ```
 
 Now call `discord_data()` specifying the outcome and predictor present for both siblings. Here we use `weight` as the outcome and `height` and `age` as the predictors, with the `_s1` / `_s2` suffix convention.
@@ -426,7 +426,7 @@ df_discord_age <- discord::discord_data(
   predictors = c("height", "weight"),
   demographics = "none",
   pair_identifiers = c("_s1", "_s2"),
-  id = "pid" # or "famID" if you followed the pedigree path
+  id = "pid" # or "famID"
 )
 ```
 
